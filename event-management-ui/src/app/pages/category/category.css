@@ -1,0 +1,35 @@
+.empty-state {
+  margin-top: 20px;
+  padding: 25px;
+  border-radius: 14px;
+  background: #f5f5f5;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.back-home {
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: none;
+  color: rgb(159, 111, 168);
+  font-weight: 700;
+}
+
+
+.sort-row {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+
+.sort-btn {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #f1f1f1;
+}
+
+  .sort-btn:hover {
+    background: rgb(183, 136, 191);
+  }

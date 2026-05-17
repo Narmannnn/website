@@ -1,0 +1,64 @@
+<section class="search-page">
+  <div class="head">
+    <h1>Search</h1>
+    <a class="popularviewall" routerLink="/">Back</a>
+  </div>
+
+  <div class="searchbar">
+    <input class="search-input" [(ngModel)]="q" placeholder="Search events..." />
+    <a class="search-btn" [routerLink]="['/search']" [queryParams]="{ q: q }">Search</a>
+  </div>
+
+  <div class="filters">
+    <div class="filter">
+      <label>Category</label>
+      <select [(ngModel)]="category" (change)="applyFilters()">
+        <option value="all">All</option>
+        <option value="events">Events</option>
+        <option value="cinema">Cinema</option>
+        <option value="sport">Sport</option>
+        <option value="theater">Theater</option>
+        <option value="bars">Bars</option>
+        <option value="circus">Circus</option>
+      </select>
+    </div>
+
+    <div class="filter">
+      <label>Sort</label>
+      <select [(ngModel)]="sort" (change)="applyFilters()">
+        <option value="relevance">Relevance</option>
+        <option value="upcoming">Upcoming</option>
+        <option value="popular">Popular</option>
+        <option value="priceLow">Cheapest</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="meta" *ngIf="q">Results for: <b>{{ q }}</b></p>
+  <p class="meta" *ngIf="!q">Type something to search by title/location.</p>
+
+  <div class="event-grid" *ngIf="results.length > 0; else empty">
+    <a class="event-card" *ngFor="let ev of results" [routerLink]="['/event', ev.id]">
+      <div class="event-image">
+        <img [src]="ev.image" [alt]="ev.title" />
+      </div>
+
+      <div class="event-body">
+        <div class="event-title">{{ ev.title }}</div>
+        <div class="event-info">{{ ev.date }} · <span>{{ ev.location }}</span></div>
+
+        <div class="event-footer">
+          <span class="event-price">{{ ev.price }} ₾</span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty">
+      <h2>No results</h2>
+      <p>Try changing filters or searching another keyword.</p>
+      <a class="btnPrimary" routerLink="/">Browse events</a>
+    </div>
+  </ng-template>
+</section>

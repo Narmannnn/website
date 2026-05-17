@@ -1,0 +1,436 @@
+body{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+nav{
+    display: flex; 
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    gap: 20px;
+    background-color: rgb(159, 111, 168);
+    border-radius: 20px;
+    height: 60px;
+}
+
+.search{
+    width: 500px;
+    border: none;
+    border-radius: 20px;
+    height: 30px;
+    margin: 10px;
+    padding-left: 20px;
+    outline: none;
+}
+
+.Langugage{
+    border: none;
+    background-color: #11182700;
+    color: white;
+    font-size: 18px;
+
+}
+
+a{
+    text-decoration: none;
+}
+
+.category{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    height: 50px;
+    width: 100%;
+    background-color: white;
+}
+
+.categorybtn{
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+    font-size: 20px;
+
+}
+.head{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.middle{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.end{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.navbarbtn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    width: 150px;
+    height: 40px;
+    border-radius: 20px;
+  border: none; 
+  background: none;
+}
+
+
+.preview{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.previewimg{
+    border-radius: 20px;
+    object-fit: cover;
+    width: 1500px;
+    height: 500px;
+}
+.popular{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.popularcards{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+
+/* .navbarbtn:hover{
+    transform: scale(1.1);
+    background-color: rgb(99, 71, 104)
+} */
+
+.top{
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center ;
+    height: 90%;
+}
+
+.poster{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 20px;
+}
+
+.poster img {
+    flex-shrink: 0;
+    min-width: 100%;
+    min-height: 100%
+}
+
+.bottom{
+    font-size: 10px;
+    height: 50%;
+}
+
+.popularviewall{
+    text-decoration: none;
+}
+
+  .event-card {
+    width: 380px;
+    border-radius: 16px;
+    outline: 2px  solid rgb(159, 111, 168);
+    box-shadow: 0 3px 13px rgb(38, 38, 38);
+    background: #fff;
+    overflow: hidden;
+    transition: 0.2s ease, transform 0.2s ease;
+  }
+
+
+  .event-image {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+  }
+
+.event-image:hover{
+        transform: scale(1.09);
+    transition: all 1.10s ease;
+}
+
+  .event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .event-body {
+    padding: 14px 18px;
+  }
+
+  .event-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin: 4px 0;
+  }
+
+  .event-info {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .event-info span {
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  .event-price {
+    font-weight: 600;
+    color: #111827;
+    font-size: 15px;
+  }
+
+  .event-price span {
+    color: #dc2626;
+    font-weight: 700;
+  }
+
+
+  .carousel-container {
+  width: 90%;
+  height: 500px;
+  margin: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lx-gap);
+  }
+  .carousel {
+    border-radius: 20px;
+    aspect-ratio: 16/9;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+
+    .item {
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      transition: opacity 0.5s ease-in-out;
+      object-fit: cover;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .caption {
+        width: 100%;
+        padding: var(--lx-space-01);
+        position: absolute;
+        bottom: 0;
+        text-transform: uppercase;
+        text-align: center;
+        font-size: 12px;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      &.active {
+        opacity: 1;
+        display: block;
+      }
+    }
+  }
+
+  .item:hover{
+    transform: scale(1.02);
+    transition: all 1.10s ease;
+  }
+
+  .btn {
+    margin: 10px;
+    position: absolute;
+    transform: translateY(-50%);
+    top: 50%;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 30px;
+    font-weight: 900;
+    color: #000000;
+    background-color: white;
+    border-radius: 70px;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .prev {
+    left: 0;
+  }
+
+  .next {
+    right: 0;
+  }
+
+
+.loginPopup{
+  display: none;
+  width: 100%;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup{
+  height: 600px;
+  width: 400px;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+   box-shadow: 6px 6px 29px -4px #000000;
+}
+
+.popup input{
+  margin: 25px auto;
+  border-radius: 10px;
+  outline:1px solid #6b7280;
+  border: none;
+  display: block;
+  width: 90%;
+  padding: 15px 10px; 
+  font-size: 18px;
+  color: rgb(159, 111, 168);
+}
+
+.btnlogin{
+  display: block;
+  width: 99%;
+  padding: 20px 0px;
+  border-radius: 20px;
+  outline: none;
+  border: none;
+  font-size: 17px;
+  background: rgb(159, 111, 168);
+  color: white;
+  font-weight: 600;
+  box-shadow: 4px 4px 18px -1px rgb(159, 111, 168);
+  cursor: pointer;
+}
+.btnlogin:hover{
+  background: rgb(183, 136, 191);
+  transition: all 0.50s ease;
+}
+
+.popup .headlogin i{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.forgotinfo{
+  margin: 10px;
+  display: block;
+  margin-top: 20px;
+  color: rgb(159, 111, 168);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.askregister{
+  margin-top: 30px;
+  color: #3e79fa;
+}
+
+.askregiste a{
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+
+.btnsignup{
+  text-align: center;
+  display: flex;
+  gap: 70px; /* 👈 space between icon and text */
+  background-color: #e6e6e6;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.btnsignup:hover{
+  background: rgb(183, 136, 191);
+  transition: all 0.50s ease;
+}
+
+.headlogin H1{
+  color: rgb(159, 111, 168);
+}
+
+.section-signup{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.btnsignup i{
+  font-size: 20px;
+}
+
+.btnregister{
+  display: flex;
+  justify-content: center;
+  background-color: #e6e6e6;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btnregister:hover{
+  background: rgb(183, 136, 191);
+  transition: all 0.50s ease;
+}

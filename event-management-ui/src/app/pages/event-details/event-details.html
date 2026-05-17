@@ -1,0 +1,123 @@
+<div class="details-page" *ngIf="event; else notFound">
+  <a class="back" routerLink="/">← Back to Home</a>
+
+  <div class="details-grid">
+    <!-- LEFT: image -->
+    <div class="image-wrap">
+      <img [src]="event.image" [alt]="event.title" />
+    </div>
+
+    <!-- RIGHT: info -->
+    <div class="info">
+      <div class="info-header">
+        <h1 class="title">{{ event.title }}</h1>
+
+        <button type="button"
+                class="fav-btn"
+                (click)="toggleFavorite(event.id)"
+                [class.active]="isFavorite(event.id)"
+                aria-label="Favorite">
+          <i class="fa-solid fa-heart"></i>
+        </button>
+      </div>
+
+      <div class="meta">
+        <div class="meta-row">
+
+          <span class="label">Date:</span>
+          <span>{{ event.date }}</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="label">Gate Opens:</span>
+          <span>{{ event.gateOpen || 'TBA' }}</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="label">Artist:</span>
+          <span>{{ event.artist || '—' }}</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="label">Location:</span>
+
+          <a *ngIf="mapUrl"
+             class="map-link"
+             [href]="mapUrl"
+             target="_blank"
+             rel="noopener">
+            {{ event.location }}
+            <i class="fa-solid fa-location-dot"></i>
+          </a>
+
+          <span *ngIf="!mapUrl">{{ event.location }}</span>
+        </div>
+
+        <div class="meta-row">
+          <span class="label">Ticket Price:</span>
+          <span class="price">{{ event.price }} ₾</span>
+        </div>
+      </div>
+
+
+      <p class="desc" *ngIf="event.description">{{ event.description }}</p>
+
+      <!-- TICKET SELECTION -->
+      <div class="ticket-box" *ngIf="event.ticketTypes?.length">
+        <h2 class="section-title">Choose ticket</h2>
+
+        <div class="ticket-types">
+          <button type="button"
+                  class="ticket-type"
+                  *ngFor="let t of event.ticketTypes"
+                  [class.active]="selectedTicket?.type === t.type"
+                  (click)="selectTicket(t)">
+            <div class="tt-name">{{ t.type }}</div>
+            <div class="tt-price">{{ t.price }} ₾</div>
+            <div class="tt-left">Available: {{ t.quantity }}</div>
+          </button>
+        </div>
+
+        <div class="qty-row">
+          <span class="qty-label">Quantity</span>
+
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" (click)="dec()">−</button>
+            <span class="qty-num">{{ qty }}</span>
+            <button type="button" class="qty-btn" (click)="inc()">+</button>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div class="sum-row">
+            <span>Ticket</span>
+            <b>{{ selectedTicket?.type || '-' }}</b>
+          </div>
+          <div class="sum-row">
+            <span>Total</span>
+            <b>{{ total }} ₾</b>
+          </div>
+
+          <button class="primary" type="button" (click)="goCheckout()">
+            Continue to Checkout
+          </button>
+
+        </div>
+      </div>
+
+      <!-- fallback if no ticketTypes -->
+      <div class="ticket-box" *ngIf="!event.ticketTypes?.length">
+        <h2 class="section-title">Tickets</h2>
+        <p class="muted">Ticket types are not available for this event yet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="details-page">
+    <a class="back" routerLink="/">← Back to Home</a>
+    <h1 class="title">Event not found</h1>
+    <p>Try going back and opening a different event.</p>
+  </div>
+</ng-template>

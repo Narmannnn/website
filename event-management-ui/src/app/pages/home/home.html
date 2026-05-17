@@ -1,0 +1,143 @@
+<div class="preview">
+  <main class="carousel-container">
+    <div class="carousel">
+      <div class="item"
+           *ngFor="let img of carouselImages; let i = index"
+           [class.active]="i === currentSlide">
+        <img [src]="img" [alt]="'Image ' + (i + 1)" />
+      </div>
+    </div>
+
+    <button class="btn prev" type="button" (click)="prevSlide()">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <button class="btn next" type="button" (click)="nextSlide()">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+    <div class="dots">
+      <span class="dot"
+            *ngFor="let _ of carouselImages; let i = index"
+            [class.active]="i === currentSlide"
+            (click)="goToSlide(i)">
+      </span>
+    </div>
+  </main>
+</div>
+
+<!-- POPULAR -->
+<section class="popularcards">
+  <div class="head">
+    <h1>{{ t('home.popular') }}</h1>
+    <a class="popularviewall" [routerLink]="['/category', 'events']">{{ t('home.showAll') }}</a>
+  </div>
+
+  <div class="event-grid">
+    <a class="event-card" *ngFor="let ev of popularEvents" [routerLink]="['/event', ev.id]">
+      <div class="event-image">
+        <img [src]="ev.image" [alt]="ev.title" />
+
+        <button class="fav-btn"
+                type="button"
+                [class.active]="isFavorite(ev.id)"
+                (click)="$event.preventDefault(); $event.stopPropagation(); toggleFavorite(ev.id)">
+          <i class="fa-solid fa-heart"></i>
+        </button>
+      </div>
+
+
+
+      <div class="event-body">
+        <div class="event-title">{{ ev.title }}</div>
+        <div class="event-info">{{ ev.date }} · <span>{{ ev.location }}</span></div>
+
+        <div class="event-footer">
+          <span class="event-price">{{ ev.price }} ₾</span>
+          <span class="event-distance" *ngIf="locationEnabled && ev.distanceKm != null">
+            <i class="fa-solid fa-location-dot"></i>
+            {{ ev.distanceKm | number:'1.0-1' }} km
+          </span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- UPCOMING -->
+<section class="popularcards">
+  <div class="head">
+    <h1>{{ t('home.upcoming') }}</h1>
+    <a class="popularviewall" [routerLink]="['/category', 'events']">{{ t('home.showAll') }}</a>
+  </div>
+
+  <div class="event-grid">
+    <a class="event-card" *ngFor="let ev of upcomingEvents" [routerLink]="['/event', ev.id]">
+      <div class="event-image">
+        <img [src]="ev.image" [alt]="ev.title" />
+
+        <button class="fav-btn"
+                type="button"
+                [class.active]="isFavorite(ev.id)"
+                (click)="$event.preventDefault(); $event.stopPropagation(); toggleFavorite(ev.id)">
+          <i class="fa-solid fa-heart"></i>
+        </button>
+      </div>
+
+
+      <div class="event-body">
+        <div class="event-title">{{ ev.title }}</div>
+        <div class="event-info">{{ ev.date }} · <span>{{ ev.location }}</span></div>
+
+        <div class="event-footer">
+          <span class="event-price">{{ ev.price }} ₾</span>
+          <span class="event-distance" *ngIf="locationEnabled && ev.distanceKm != null">
+            <i class="fa-solid fa-location-dot"></i>
+            {{ ev.distanceKm | number:'1.0-1' }} km
+          </span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- NEAR ME -->
+<section class="popularcards">
+  <div class="head near-me-head">
+    <h1>{{ t('home.nearMe') }}</h1>
+    <button class="near-btn" type="button" *ngIf="!locationEnabled" (click)="enableLocation()">{{ t('home.enableLocation') }}</button>
+  </div>
+
+  <div class="near-error" *ngIf="!locationEnabled && locationError">
+    {{ locationError }}
+  </div>
+
+  <div class="event-grid">
+    <a class="event-card" *ngFor="let ev of (locationEnabled ? nearMeEvents : upcomingEvents)" [routerLink]="['/event', ev.id]">
+      <div class="event-image">
+        <img [src]="ev.image" [alt]="ev.title" />
+
+        <button class="fav-btn"
+                type="button"
+                [class.active]="isFavorite(ev.id)"
+                (click)="$event.preventDefault(); $event.stopPropagation(); toggleFavorite(ev.id)">
+          <i class="fa-solid fa-heart"></i>
+        </button>
+      </div>
+
+
+      <div class="event-body">
+        <div class="event-title">{{ ev.title }}</div>
+        <div class="event-info">{{ ev.date }} · <span>{{ ev.location }}</span></div>
+
+        <div class="event-footer">
+          <span class="event-price">{{ ev.price }} ₾</span>
+          <span class="event-distance" *ngIf="locationEnabled && ev.distanceKm != null">
+            <i class="fa-solid fa-location-dot"></i>
+            {{ ev.distanceKm | number:'1.0-1' }} km
+          </span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>

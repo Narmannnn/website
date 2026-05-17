@@ -1,0 +1,41 @@
+<section class="popularcards">
+  <div class="head">
+    <h1>{{ pageTitle }}</h1>
+    <a class="popularviewall" routerLink="/">Back</a>
+  </div>
+  <div class="sort-row" *ngIf="filteredEvents.length > 0">
+    <button class="sort-btn" (click)="sortByPopularity()">Popular</button>
+    <button class="sort-btn" (click)="sortByDate()">Upcoming</button>
+  </div>
+
+  <div class="event-grid" *ngIf="filteredEvents.length > 0; else empty">
+    <a class="event-card" *ngFor="let ev of filteredEvents" [routerLink]="['/event', ev.id]">
+      <div class="event-image">
+        <button class="fav-btn"
+                type="button"
+                [class.active]="isFavorite(ev.id)"
+                (click)="$event.preventDefault(); $event.stopPropagation(); toggleFavorite(ev.id)">
+          <i class="fa-solid fa-heart"></i>
+        </button>
+
+        <img [src]="ev.image" [alt]="ev.title" />
+      </div>
+
+      <div class="event-body">
+        <div class="event-title">{{ ev.title }}</div>
+        <div class="event-info">{{ ev.date }} · <span>{{ ev.location }}</span></div>
+
+        <div class="event-footer">
+          <span class="event-price">{{ ev.price }} ₾</span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty-state">
+      <p>No events found for this category yet.</p>
+      <a routerLink="/" class="back-home">← Go Home</a>
+    </div>
+  </ng-template>
+</section>

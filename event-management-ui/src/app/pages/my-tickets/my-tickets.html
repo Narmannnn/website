@@ -1,0 +1,54 @@
+<section class="tickets-page">
+  <div class="head">
+    <h1>My Tickets</h1>
+    <a class="popularviewall" routerLink="/">Back to Home</a>
+  </div>
+
+  <div class="hint">
+    Your purchased tickets will appear here after login and purchase.
+  </div>
+
+  <div class="ticket-grid" *ngIf="viewTickets.length > 0; else empty">
+    <div class="ticket-card" *ngFor="let t of viewTickets">
+      <div class="ticket-top">
+        <div>
+          <div class="ticket-title">{{ t.eventTitle }}</div>
+          <div class="ticket-info">{{ t.eventDate }} · <span>{{ t.location }}</span></div>
+        </div>
+
+        <span class="badge"
+              [class.active]="t.status === 'ACTIVE'"
+              [class.used]="t.status === 'USED'"
+              [class.expired]="t.status === 'EXPIRED'">
+          {{ badgeText(t.status) }}
+        </span>
+      </div>
+
+      <div class="ticket-mid">
+        <div class="row"><span>Type</span><b>{{ t.ticketType }}</b></div>
+        <div class="row"><span>Qty</span><b>{{ t.qty }}</b></div>
+        <div class="row"><span>Order</span><b>{{ t.orderId }}</b></div>
+      </div>
+
+      <div class="ticket-bottom">
+        <div class="qr-box">
+          <div class="qr-placeholder">QR</div>
+          <div class="qr-text">QR code will be shown here</div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btnSecondary">Download</button>
+          <button type="button" class="btnPrimary">Open</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty">
+      <h2>No tickets yet</h2>
+      <p>When you buy a ticket, it will show up here.</p>
+      <a class="btnPrimary" routerLink="/">Browse Events</a>
+    </div>
+  </ng-template>
+</section>

@@ -1,0 +1,37 @@
+<nav>
+  <div class="middle">
+    <a class="navbarbtn" routerLink="/">Logo</a>
+    <input #searchBox class="search" type="text" placeholder="Search"
+           (keydown.enter)="search(searchBox.value)" />
+
+    <i class="fa-solid fa-magnifying-glass"
+       (click)="search(searchBox.value)"></i>
+  </div>
+
+  <div class="end">
+    <button class="navbarbtn" type="button" (click)="onLoginClick()">{{ t('nav.login') }}</button>
+    <a class="navbarbtn" routerLink="/my-tickets">My Tickets</a>
+    <div class="lang-wrap">
+      <button type="button" class="Langugage" (click)="langOpen = !langOpen">
+        {{
+ lang.lang === 'en' ? 'Eng' : 'ქარ'
+        }}
+      </button>
+
+      <div class="lang-menu" *ngIf="langOpen">
+        <button type="button" (click)="setLanguage('en')">English</button>
+        <button type="button" (click)="setLanguage('ka')">ქართული</button>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<div class="category">
+  <a class="categorybtn" routerLink="/category/events"><i class="fa-solid fa-martini-glass-empty"></i>{{ t('cat.events') }}</a>
+  <a class="categorybtn" routerLink="/category/cinema"><i class="fa-solid fa-film"></i>{{ t('cat.cinema') }}</a>
+  <a class="categorybtn" routerLink="/category/sport"><i class="fa-solid fa-volleyball"></i>{{ t('cat.sport') }}</a>
+  <a class="categorybtn" routerLink="/category/theater"><i class="fa-solid fa-masks-theater"></i>{{ t('cat.theater') }}</a>
+  <a class="categorybtn" routerLink="/category/bars"><i class="fa-solid fa-wine-glass"></i>{{ t('cat.bars') }}</a>
+  <a class="categorybtn" routerLink="/category/circus"><i class="fa-solid fa-wand-magic-sparkles"></i>{{ t('cat.circus') }}</a>
+</div>

@@ -1,0 +1,49 @@
+<div class="site-container page-spacing">
+  <app-navbar (loginClick)="openLogin()"></app-navbar>
+
+  <router-outlet></router-outlet>
+
+  <app-footer></app-footer>
+
+  <!-- LOGIN POPUP (GLOBAL) -->
+  <div class="loginPopup" *ngIf="showLogin" (click)="onLoginBackdropClick($event)">
+    <div class="popup" (click)="$event.stopPropagation()">
+      <div class="headlogin">
+        <h1>Log In</h1>
+        <i class="fa-solid fa-xmark" (click)="closeLogin()"></i>
+      </div>
+
+      <div class="inputs">
+        <form (submit)="$event.preventDefault()">
+          <input required type="email" placeholder="Email" />
+          <input required type="password" placeholder="Password" />
+          <button class="btnlogin" type="submit">Log in</button>
+        </form>
+      </div>
+
+      <div class="btns">
+        <a href="#" class="forgotinfo" (click)="$event.preventDefault()">Forgot Password?</a>
+      </div>
+
+      <div class="divide">
+        <div style="float:left; width: 44%;"><hr /></div>
+        <div style="float:right; width: 44%;"><hr /></div>
+        Or
+      </div>
+
+      <div class="section-signup">
+        <button class="btnregister" type="button">Register</button>
+
+        <button class="btnsignup" type="button">
+          <i class="fa-brands fa-facebook"></i>
+          Continue With Facebook
+        </button>
+
+        <button class="btnsignup" type="button">
+          <i class="fa-brands fa-google"></i>
+          Continue With Google
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,156 @@
+.tickets-page {
+  padding: 20px 0 50px;
+}
+
+.hint {
+  margin-top: 8px;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.ticket-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ticket-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(159, 111, 168, 0.35);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.10);
+  padding: 16px;
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: start;
+}
+
+.ticket-title {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.ticket-info {
+  color: #6b7280;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.badge {
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #f2f2f2;
+}
+
+  .badge.active {
+    background: rgba(34,197,94,0.14);
+    border-color: rgba(34,197,94,0.25);
+  }
+
+  .badge.used {
+    background: rgba(59,130,246,0.14);
+    border-color: rgba(59,130,246,0.25);
+  }
+
+  .badge.expired {
+    background: rgba(239,68,68,0.14);
+    border-color: rgba(239,68,68,0.25);
+  }
+
+.ticket-mid {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ticket-bottom {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.qr-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qr-placeholder {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  border: 2px dashed rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: rgba(0,0,0,0.45);
+}
+
+.qr-text {
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btnPrimary, .btnSecondary {
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 900;
+  border: 0;
+  cursor: pointer;
+}
+
+.btnPrimary {
+  background: rgb(159, 111, 168);
+  color: #fff;
+}
+
+.btnSecondary {
+  background: #f1f1f1;
+  color: #222;
+  border: 1px solid rgba(0,0,0,0.12);
+}
+
+.empty {
+  margin-top: 22px;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 950px) {
+  .ticket-grid {
+    grid-template-columns: 1fr;
+  }
+}

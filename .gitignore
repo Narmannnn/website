@@ -1,0 +1,17 @@
+# IDE and Visual Studio state
+.vs/
+.vscode/
+
+# Frontend build and dependency output
+event-management-ui/node_modules/
+event-management-ui/.angular/
+event-management-ui/dist/
+event-management-ui/.git-backup/
+
+# Backend build output
+backend/**/bin/
+backend/**/obj/
+
+# General junk
+Thumbs.db
+.DS_Store
